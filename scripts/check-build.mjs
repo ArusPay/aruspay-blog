@@ -87,6 +87,16 @@ for (const slug of readdirSync(postsDir)) {
   if (!isDraft && !built) fail(slug, 'published post not built');
 }
 
+// A scroll/view timeline folded into the `animation` shorthand is dropped by Chrome, which kills
+// scroll-driven animations in the built site only (dev CSS is not minified). See astro.config.mjs.
+const assetsDir = join(ROOT, '_astro');
+for (const name of existsSync(assetsDir) ? readdirSync(assetsDir).filter((n) => n.endsWith('.css')) : []) {
+  const css = readFileSync(join(assetsDir, name), 'utf8');
+  for (const m of css.matchAll(/(?<![-\w])animation\s*:([^;}]*)/g)) {
+    if (/\b(view|scroll)\(/.test(m[1])) fail(join(assetsDir, name), `timeline inside animation shorthand: "animation:${m[1].trim()}"`);
+  }
+}
+
 const headers = readFileSync('dist/_headers', 'utf8');
 if (env === 'staging' && !headers.includes('X-Robots-Tag: noindex')) fail('dist/_headers', 'staging without X-Robots-Tag');
 if (env === 'production' && headers.includes('noindex')) fail('dist/_headers', 'production has noindex');
