@@ -9,10 +9,19 @@ interface Props {
   title: string; description: string; lang: Lang | 'x-default'; canonicalPath: string;
   slug?: string | null; ogImage?: string; jsonLd?: object[];
   alternateLinks?: { hreflang: string; href: string }[];
+  /** Highlights the Blog pill on listing pages; article pages leave it unset so the pill is a plain link. */
+  active?: 'blog';
 }
-const { title, description, lang, canonicalPath, slug = null, ogImage, jsonLd = [], alternateLinks } = Astro.props;
+const { title, description, lang, canonicalPath, slug = null, ogImage, jsonLd = [], alternateLinks, active } = Astro.props;
 const htmlLang = lang === 'x-default' ? 'en' : lang;
 const t = ui[htmlLang];
+const navLinks = [
+  { label: t.navProduct, href: 'https://aruspay.com.my/#product' },
+  { label: t.navCompany, href: 'https://aruspay.com.my/#company' },
+  { label: t.navSecurity, href: 'https://aruspay.com.my/#security' },
+  { label: t.navPricing, href: 'https://aruspay.com.my/#pricing' },
+  { label: t.navBlog, href: `${BASE}/${htmlLang}/`, current: active === 'blog', blog: true },
+];
 const og = ogImage ?? absolute(`${BASE}/logo.png`);
 const links = alternateLinks ?? alternates(slug);
 const switchHref = lang === 'x-default' ? null
@@ -42,13 +51,39 @@ const cfBeacon = beaconToken(BLOG_ENV, process.env.PUBLIC_CF_BEACON_TOKEN);
     {jsonLd.map((ld) => <script type="application/ld+json" set:html={jsonLdScript(ld)} />)}
   </head>
   <body>
-    <header class="site"><nav class="wrap nav" aria-label={t.blogName}>
-      <a href="https://aruspay.com.my/"><img class="logo" src={`${BASE}/logo.png`} alt="ArusPay" /></a>
-      <a href={`${BASE}/${htmlLang}/`}>{t.blogName}</a>
-      {switchHref && <a class="switch" href={switchHref}>{t.switchLang}</a>}
-    </nav></header>
+    <header class="site"><div class="wrap nav">
+      <a class="brand" href="https://aruspay.com.my/"><img class="logo" src={`${BASE}/logo.png`} alt="" width="32" height="32" /><span>ArusPay</span></a>
+      <nav class="pills" aria-label="ArusPay">
+        {navLinks.map((l) => <a href={l.href} class={l.blog ? 'is-blog' : undefined} aria-current={l.current ? 'page' : undefined}>{l.label}</a>)}
+      </nav>
+      {switchHref && <a class="switch" href={switchHref} hreflang={otherLang(htmlLang)} title={t.switchLang} aria-label={t.switchLang}>{htmlLang === 'en' ? 'BM' : 'EN'}</a>}
+    </div></header>
     <main class="wrap"><slot /></main>
-    <footer class="site"><div class="wrap">© {new Date().getFullYear()} Arus Technologies · <a href="https://aruspay.com.my/">aruspay.com.my</a></div></footer>
+    <footer class="site"><div class="wrap">
+      <div class="footer-grid">
+        <div class="footer-contact">
+          <a class="brand" href="https://aruspay.com.my/"><img class="logo" src={`${BASE}/logo.png`} alt="" width="32" height="32" /><span>ArusPay</span></a>
+          <address>
+            <span>Level 8, Tower Block, University of Cyberjaya, Persiaran Bestari, Cyber 11, 63000 Cyberjaya, Selangor, Malaysia.</span>
+            <a href="tel:+60327709199">(603) 2770 9199</a>
+            <a href="mailto:hello@aruspay.com.my">hello@aruspay.com.my</a>
+          </address>
+        </div>
+        <div>
+          <p class="footer-head">{t.blogName}</p>
+          <a href={`${BASE}/en/`}>English</a>
+          <a href={`${BASE}/ms/`}>Bahasa Melayu</a>
+          <a href={`${BASE}/${htmlLang}/rss.xml`}>RSS</a>
+        </div>
+        <div>
+          <p class="footer-head">{t.footerSite}</p>
+          <a href="https://aruspay.com.my/">{t.footerHome}</a>
+          <a href="https://aruspay.com.my/#product">{t.navProduct}</a>
+          <a href="https://aruspay.com.my/#pricing">{t.navPricing}</a>
+        </div>
+      </div>
+      <p class="copyright">© {new Date().getFullYear()} Arus Pay Sdn. Bhd.</p>
+    </div></footer>
     {cfBeacon && <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon={JSON.stringify({ token: cfBeacon })}></script>}
   </body>
 </html>
