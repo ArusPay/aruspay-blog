@@ -1,5 +1,12 @@
 import { describe, it, expect } from 'vitest';
-import { postPath, listPath, tagPath, absolute, alternates, tagAlternates, jsonLdScript, articleJsonLd, breadcrumbJsonLd, faqJsonLd } from '../src/lib/seo';
+import { postPath, listPath, tagPath, absolute, alternates, tagAlternates, jsonLdScript, articleJsonLd, breadcrumbJsonLd, faqJsonLd, landingOrigin } from '../src/lib/seo';
+
+describe('landingOrigin', () => {
+  it('links staging pages to the staging landing page and production to production', () => {
+    expect(landingOrigin('staging')).toBe('https://staging.aruspay.com.my');
+    expect(landingOrigin('production')).toBe('https://aruspay.com.my');
+  });
+});
 
 describe('paths', () => {
   it('builds trailing-slash paths under /blog', () => {

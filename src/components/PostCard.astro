@@ -10,7 +10,8 @@ const { slug, lang } = parsePostId(post.id);
 const d = post.data;
 ---
 <a class="card" href={postPath(lang, slug)}>
-  <Image class="card-img" src={d.heroImage} alt={d.heroAlt} width={640} />
+  <!-- Same view-transition-name as the article hero, so the image morphs into it on navigation. -->
+  <span class="media" style={`view-transition-name: post-${slug}`}><Image class="card-img" src={d.heroImage} alt={d.heroAlt} width={640} /></span>
   <span class="card-meta"><span class="tag">{tagLabel(d.tags[0])}</span><span class="dot" aria-hidden="true">·</span><time datetime={d.date.toISOString()}>{shortDateFmt(lang, d.date)}</time></span>
   <h3>{d.title}</h3>
 </a>

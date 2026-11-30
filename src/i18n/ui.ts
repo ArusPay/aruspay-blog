@@ -6,8 +6,9 @@ export const ui: Record<Lang, Record<string, string>> = {
     ctaTitle: 'Collect payments with ArusPay', ctaButton: 'Talk to our team', switchLang: 'Baca dalam Bahasa Melayu',
     tagged: 'Tagged', asOf: 'Data as of', backHome: 'Back to blog',
     heroLead: 'ArusPay', heroAccent: 'Blog', all: 'All', newPost: 'New post', categories: 'Categories',
-    navProduct: 'Product', navCompany: 'Company', navSecurity: 'Security', navPricing: 'Pricing', navBlog: 'Blog',
+    navAbout: 'About', navProduct: 'Product', navCompany: 'Company', navSecurity: 'Security', navPricing: 'Pricing', navBlog: 'Blog',
     footerSite: 'ArusPay', footerHome: 'Home',
+    navPrimary: 'Primary navigation', menu: 'Menu', langSwitch: 'Language',
   },
   ms: {
     blogName: 'Blog ArusPay', latest: 'Artikel terkini', readMore: 'Baca artikel',
@@ -15,8 +16,9 @@ export const ui: Record<Lang, Record<string, string>> = {
     ctaTitle: 'Terima bayaran dengan ArusPay', ctaButton: 'Hubungi pasukan kami', switchLang: 'Read in English',
     tagged: 'Tag', asOf: 'Data setakat', backHome: 'Kembali ke blog',
     heroLead: 'Blog', heroAccent: 'ArusPay', all: 'Semua', newPost: 'Artikel baharu', categories: 'Kategori',
-    navProduct: 'Produk', navCompany: 'Syarikat', navSecurity: 'Keselamatan', navPricing: 'Harga', navBlog: 'Blog',
+    navAbout: 'Tentang', navProduct: 'Produk', navCompany: 'Syarikat', navSecurity: 'Keselamatan', navPricing: 'Harga', navBlog: 'Blog',
     footerSite: 'ArusPay', footerHome: 'Laman utama',
+    navPrimary: 'Navigasi utama', menu: 'Menu', langSwitch: 'Bahasa',
   },
 };
 export const otherLang = (lang: Lang): Lang => (lang === 'en' ? 'ms' : 'en');

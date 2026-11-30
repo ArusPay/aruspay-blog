@@ -1,6 +1,6 @@
 ---
 import '../styles/global.css';
-import { alternates, absolute, jsonLdScript, BASE } from '../lib/seo';
+import { alternates, absolute, jsonLdScript, BASE, landingOrigin } from '../lib/seo';
 import { BLOG_ENV, type Lang } from '../lib/posts';
 import { ui, otherLang } from '../i18n/ui';
 import { beaconToken } from '../lib/beacon';
@@ -15,11 +15,13 @@ interface Props {
 const { title, description, lang, canonicalPath, slug = null, ogImage, jsonLd = [], alternateLinks, active } = Astro.props;
 const htmlLang = lang === 'x-default' ? 'en' : lang;
 const t = ui[htmlLang];
+const HOME = landingOrigin(BLOG_ENV);
+// Same menu as the landing page NavBar (aruspay-landingpage src/components/NavBar.vue).
 const navLinks = [
-  { label: t.navProduct, href: 'https://aruspay.com.my/#product' },
-  { label: t.navCompany, href: 'https://aruspay.com.my/#company' },
-  { label: t.navSecurity, href: 'https://aruspay.com.my/#security' },
-  { label: t.navPricing, href: 'https://aruspay.com.my/#pricing' },
+  { label: t.navAbout, href: `${HOME}/#about` },
+  { label: t.navCompany, href: `${HOME}/#company` },
+  { label: t.navSecurity, href: `${HOME}/#security` },
+  { label: t.navPricing, href: `${HOME}/#pricing` },
   { label: t.navBlog, href: `${BASE}/${htmlLang}/`, current: active === 'blog', blog: true },
 ];
 const og = ogImage ?? absolute(`${BASE}/logo.png`);
@@ -27,6 +29,13 @@ const links = alternateLinks ?? alternates(slug);
 const switchHref = lang === 'x-default' ? null
   : alternateLinks ? (() => { const h = alternateLinks.find((a) => a.hreflang === otherLang(lang))?.href; return h ? new URL(h).pathname : null; })()
   : slug ? `${BASE}/${otherLang(lang)}/${slug}/` : `${BASE}/${otherLang(lang)}/`;
+// Language menu: the page in each language (root and 404 pages fall back to the language indexes).
+const langOptions = (['en', 'ms'] as const).map((code) => ({
+  code, short: code === 'en' ? 'en' : 'bm', label: code === 'en' ? 'English' : 'Bahasa Malaysia',
+  flag: `${BASE}/flags/${code === 'en' ? 'gb' : 'my'}.svg`,
+  href: lang === 'x-default' ? `${BASE}/${code}/` : code === lang ? canonicalPath : switchHref,
+}));
+const langNow = langOptions.find((o) => o.code === htmlLang)!;
 const cfBeacon = beaconToken(BLOG_ENV, process.env.PUBLIC_CF_BEACON_TOKEN);
 ---
 <!doctype html>
@@ -51,18 +60,45 @@ const cfBeacon = beaconToken(BLOG_ENV, process.env.PUBLIC_CF_BEACON_TOKEN);
     {jsonLd.map((ld) => <script type="application/ld+json" set:html={jsonLdScript(ld)} />)}
   </head>
   <body>
-    <header class="site"><div class="wrap nav">
-      <a class="brand" href="https://aruspay.com.my/"><img class="logo" src={`${BASE}/logo.png`} alt="" width="32" height="32" /><span>ArusPay</span></a>
-      <nav class="pills" aria-label="ArusPay">
-        {navLinks.map((l) => <a href={l.href} class={l.blog ? 'is-blog' : undefined} aria-current={l.current ? 'page' : undefined}>{l.label}</a>)}
+    <!-- Sizes mirror the landing page NavBar: 1208px max, 20px radius, 8px/24px padding, 40px controls.
+         Menus are <details> so they work without JavaScript. -->
+    <header class="site"><div class="nav">
+      <a class="brand" href={`${HOME}/`} aria-label="ArusPay"><img src={`${BASE}/logo-nav.svg`} alt="" width="82" height="22" /></a>
+      <nav class="nav-links" aria-label={t.navPrimary}>
+        <ul>{navLinks.map((l) => <li><a href={l.href} class={l.blog ? 'is-blog' : undefined} aria-current={l.current ? 'page' : undefined}>{l.label}</a></li>)}</ul>
       </nav>
-      {switchHref && <a class="switch" href={switchHref} hreflang={otherLang(htmlLang)} title={t.switchLang} aria-label={t.switchLang}>{htmlLang === 'en' ? 'BM' : 'EN'}</a>}
+      <div class="nav-actions">
+        <details class="lang" name="header-menu">
+          <summary aria-label={`${t.langSwitch}: ${langNow.label}`}>
+            <img class="flag" src={langNow.flag} alt="" width="30" height="30" />
+            <span class="code">{langNow.short}</span>
+            <svg class="caret" viewBox="0 0 10 5" aria-hidden="true"><path d="M0 0h10L5 5z" fill="currentColor" /></svg>
+          </summary>
+          <ul class="lang-menu">
+            {langOptions.map((o) => o.href && (
+              <li><a href={o.href} hreflang={o.code} lang={o.code} aria-current={o.code === htmlLang ? 'true' : undefined}>
+                <img src={o.flag} alt="" width="26" height="18" /><span>{o.label}</span>
+                {o.code === htmlLang && <svg class="tick" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg>}
+              </a></li>
+            ))}
+          </ul>
+        </details>
+        <details class="menu" name="header-menu">
+          <summary aria-label={t.menu}>
+            <svg class="icon-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M4 7h16M4 12h16M4 17h16" /></svg>
+            <svg class="icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M6 18L18 6M6 6l12 12" /></svg>
+          </summary>
+          <nav class="menu-panel" aria-label={t.menu}>
+            <ul>{navLinks.map((l) => <li><a href={l.href} aria-current={l.current ? 'page' : undefined}>{l.label}</a></li>)}</ul>
+          </nav>
+        </details>
+      </div>
     </div></header>
     <main class="wrap"><slot /></main>
     <footer class="site"><div class="wrap">
       <div class="footer-grid">
         <div class="footer-contact">
-          <a class="brand" href="https://aruspay.com.my/"><img class="logo" src={`${BASE}/logo.png`} alt="" width="32" height="32" /><span>ArusPay</span></a>
+          <a class="brand" href={`${HOME}/`}><img class="logo" src={`${BASE}/logo.png`} alt="" width="32" height="32" /><span>ArusPay</span></a>
           <address>
             <span>Level 8, Tower Block, University of Cyberjaya, Persiaran Bestari, Cyber 11, 63000 Cyberjaya, Selangor, Malaysia.</span>
             <a href="tel:+60327709199">(603) 2770 9199</a>
@@ -77,9 +113,9 @@ const cfBeacon = beaconToken(BLOG_ENV, process.env.PUBLIC_CF_BEACON_TOKEN);
         </div>
         <div>
           <p class="footer-head">{t.footerSite}</p>
-          <a href="https://aruspay.com.my/">{t.footerHome}</a>
-          <a href="https://aruspay.com.my/#product">{t.navProduct}</a>
-          <a href="https://aruspay.com.my/#pricing">{t.navPricing}</a>
+          <a href={`${HOME}/`}>{t.footerHome}</a>
+          <a href={`${HOME}/#product`}>{t.navProduct}</a>
+          <a href={`${HOME}/#pricing`}>{t.navPricing}</a>
         </div>
       </div>
       <p class="copyright">© {new Date().getFullYear()} Arus Pay Sdn. Bhd.</p>

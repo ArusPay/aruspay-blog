@@ -48,6 +48,11 @@ for (const file of htmlFiles(ROOT)) {
   if (/javascript:/i.test(html)) fail(file, 'javascript: URL present');
   if (/<(iframe|object|embed|form)\b/i.test(html)) fail(file, 'iframe/object/embed/form element present');
 
+  // Staging pages must not send visitors to production (canonical/hreflang <link> tags are exempt on purpose).
+  if (env === 'staging') {
+    for (const m of html.matchAll(/<a\b[^>]*\shref="(https:\/\/aruspay\.com\.my[^"]*)"/gi)) fail(file, `staging link to production ${m[1]}`);
+  }
+
   if (file.endsWith('404.html')) continue;
   if (!/<link rel="canonical" href="https:\/\/aruspay\.com\.my\/blog\//.test(html)) fail(file, 'canonical missing or not on aruspay.com.my/blog');
   for (const h of ['en', 'ms', 'x-default']) {

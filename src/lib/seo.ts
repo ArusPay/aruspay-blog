@@ -1,7 +1,13 @@
 import type { Lang } from './posts';
 
+// SITE is the canonical origin: canonical, hreflang, JSON-LD and RSS always point at production,
+// on staging too (staging is noindex). Visitor-facing links to the landing page use landingOrigin().
 export const SITE = 'https://aruspay.com.my';
 export const BASE = '/blog';
+
+/** Landing page origin for header/footer/CTA links: staging pages link to the staging landing page. */
+export const landingOrigin = (env: 'staging' | 'production') =>
+  env === 'production' ? SITE : 'https://staging.aruspay.com.my';
 
 export const postPath = (lang: Lang, slug: string) => `${BASE}/${lang}/${slug}/`;
 export const listPath = (lang: Lang) => `${BASE}/${lang}/`;
