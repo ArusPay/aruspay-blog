@@ -1,0 +1,27 @@
+---
+// Shared listing body: hero, featured (newest) post, tag tabs, card grid.
+// Tabs are plain links to the tag pages: the blog ships no JavaScript (CSP script-src 'none' on staging).
+import type { CollectionEntry } from 'astro:content';
+import PostCard from './PostCard.astro';
+import FeaturedPost from './FeaturedPost.astro';
+import { listPath, tagPath } from '../lib/seo';
+import type { Lang } from '../lib/posts';
+import { ui, tagLabel } from '../i18n/ui';
+interface Props {
+  lang: Lang; posts: CollectionEntry<'posts'>[]; tags: string[];
+  activeTag?: string | null; featured?: boolean;
+}
+const { lang, posts, tags, activeTag = null, featured = true } = Astro.props;
+const t = ui[lang];
+const [first, ...rest] = posts;
+const grid = featured ? rest : posts;
+---
+<section class="hero">
+  <slot />
+</section>
+{featured && first && <FeaturedPost post={first} />}
+<nav class="tabs" aria-label={t.categories}>
+  <a href={listPath(lang)} aria-current={activeTag === null ? 'page' : undefined}>{t.all}</a>
+  {tags.map((tag) => <a href={tagPath(lang, tag)} aria-current={activeTag === tag ? 'page' : undefined}>{tagLabel(tag)}</a>)}
+</nav>
+{grid.length > 0 && <div class="grid">{grid.map((post) => <PostCard post={post} />)}</div>}
