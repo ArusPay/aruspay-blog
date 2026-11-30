@@ -15,8 +15,18 @@ const { lang, posts, tags, activeTag = null, featured = true } = Astro.props;
 const t = ui[lang];
 const [first, ...rest] = posts;
 const grid = featured ? rest : posts;
+// Decorative flowing lines behind the hero (as in the Figma). Inline SVG, so no extra request and no script.
+// Two groups drift in opposite directions (CSS), so paths overrun the viewBox to hide the edges.
+const waves = Array.from({ length: 14 }, (_, i) => {
+  const y = 40 + i * 9, s = i * 6;
+  return `M-160 ${y + 140} C 260 ${y - 40 - s}, 520 ${y + 160 + s}, 760 ${y + 40} S 1220 ${y - 90 - s}, 1600 ${y + 20}`;
+});
 ---
 <section class="hero">
+  <svg class="hero-waves" viewBox="0 0 1440 360" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+    <g class="wave-a">{waves.filter((_, i) => i % 2 === 0).map((d) => <path d={d} />)}</g>
+    <g class="wave-b">{waves.filter((_, i) => i % 2 === 1).map((d) => <path d={d} />)}</g>
+  </svg>
   <slot />
 </section>
 {featured && first && <FeaturedPost post={first} />}

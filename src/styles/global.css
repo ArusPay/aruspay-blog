@@ -1,9 +1,9 @@
 @import '@fontsource-variable/urbanist';
-/* Look follows Figma "2001 - Arus Technologies - Landing Page - Blog" (file ArusPay, node 4984:40120). */
+/* Look follows Figma "2001 - Arus Technologies - Landing Page - Blog" (file ArusPay, node 5399:10901). */
 :root {
   --bg: #FFFFFF; --ink: #15231B; --muted: #6B7280; --line: #ECEDEA;
-  --green: #2E7D32; --green-soft: #E6F4D7; --lime: #A6CA64; --orange: #DDA24F;
-  --pill: #F4F5F2; --max: 75rem; --read: 46rem; --radius: 12px;
+  --green: #2E7D32; --green-dark: #1C3B2C; --nav: #113A2E; --green-soft: #E6F7D6; --lime: #8EF052; --lime-hover: #7EDC45;
+  --orange: #DDA24F; --pill: #F4F5F2; --max: 75rem; --read: 46rem; --radius: 12px;
 }
 * { box-sizing: border-box; }
 body { margin: 0; background: var(--bg); color: var(--ink); font: 400 1.0625rem/1.7 'Urbanist Variable', system-ui, sans-serif; }
@@ -17,33 +17,69 @@ h2 { margin-top: 2.4rem; line-height: 1.25; }
 .eyebrow { color: var(--green); font-weight: 600; text-transform: uppercase; letter-spacing: .06em; font-size: .8rem; margin: 0; }
 .meta { color: var(--muted); font-size: .9rem; }
 
-/* Header */
-header.site { padding: 1rem 0; }
-.nav { display: flex; align-items: center; gap: 1rem; }
+/* Header: mirrors the landing page NavBar (aruspay-landingpage src/components/NavBar.vue).
+   Sticky; a #113A2E pill 1208px wide, radius 20px, 8px/24px padding around 40px controls.
+   Turns to frosted glass once the page scrolls (section 8 of Motion, scroll-driven). */
+header.site { position: sticky; top: 0; z-index: 50; padding: 12px 12px 0; }
+@media (min-width: 640px) { header.site { padding: 16px 16px 0; } }
+@media (min-width: 1024px) { header.site { padding-top: 32px; } }
+.nav {
+  position: relative; display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  max-width: 1208px; margin: 0 auto; padding: 8px 16px; border-radius: 20px; background-color: var(--nav);
+}
+@media (min-width: 640px) { .nav { padding: 8px 24px; } }
+@media (min-width: 1024px) { .nav { display: grid; grid-template-columns: 1fr auto 1fr; } }
 .brand { display: inline-flex; align-items: center; gap: .55rem; color: var(--ink); text-decoration: none; font-weight: 600; font-size: 1.05rem; }
+.nav .brand { justify-self: start; border-radius: 8px; }
+.nav .brand img { display: block; width: 82px; height: 22px; border-radius: 0; }
 .brand .logo { width: 32px; height: 32px; border-radius: 8px; display: block; }
-.pills { display: flex; gap: .25rem; margin: 0 auto; padding: .3rem; background: var(--pill); border-radius: 999px; overflow-x: auto; scrollbar-width: none; }
-.pills a { padding: .4rem 1.1rem; border-radius: 999px; color: var(--ink); text-decoration: none; font-size: .95rem; white-space: nowrap; }
-.pills a:hover { background: #fff; }
-.pills a.is-blog { background: var(--green-soft); color: var(--green); font-weight: 600; }
-.switch { padding: .35rem .9rem; border: 1px solid var(--line); border-radius: 999px; color: var(--ink); text-decoration: none; font-size: .9rem; font-weight: 600; }
-.switch:hover { border-color: var(--lime); }
-@media (max-width: 760px) {
-  .nav { flex-wrap: wrap; }
-  .switch { margin-left: auto; }
-  .pills { order: 3; width: 100%; margin: 0; }
-  .pills a { padding: .4rem .75rem; font-size: .9rem; }
-}
+.nav-links { display: none; }
+@media (min-width: 1024px) { .nav-links { display: block; transform: translateX(23.5px); } }
+.nav-links ul, .menu-panel ul, .lang-menu { list-style: none; margin: 0; padding: 0; }
+.nav-links ul { display: flex; align-items: center; gap: 26px; }
+.nav-links a { font-size: 12px; font-weight: 500; line-height: 16px; color: #F8FFF6; text-decoration: none; border-radius: 4px; }
+.nav-links a:hover, .nav-links a[aria-current='page'] { color: var(--lime); }
+.nav-actions { display: flex; align-items: center; gap: 8px; justify-self: end; }
+details > summary { list-style: none; cursor: pointer; }
+details > summary::-webkit-details-marker { display: none; }
 
-/* Listing hero, with the faint grid from the design */
+/* Language menu: 100x40 white pill, #E9E9E9 hairline, radius 12, round 30px flag, 18px code. */
+.lang { position: relative; width: 100px; flex-shrink: 0; }
+.lang summary { display: flex; align-items: center; justify-content: center; gap: 9px; height: 40px; padding: 0 12px; border: 1px solid #E9E9E9; border-radius: 12px; background: #fff; color: #000; }
+.lang summary:hover { border-color: rgba(17, 58, 46, .3); }
+.lang .flag { width: 30px; height: 30px; border-radius: 999px; object-fit: cover; flex-shrink: 0; }
+.lang .code { font-size: 18px; line-height: 22px; }
+.lang .caret { width: 10px; height: 5px; flex-shrink: 0; }
+.lang[open] .caret { transform: rotate(180deg); }
+.lang-menu { position: absolute; right: 0; top: 100%; margin-top: 8px; min-width: 196px; padding: 4px; border: 1px solid var(--line); border-radius: 12px; background: #fff; box-shadow: 0 12px 32px rgba(21, 35, 27, .14); }
+.lang-menu a { display: flex; align-items: center; gap: 10px; padding: 10px; border-radius: 8px; color: var(--muted); text-decoration: none; font-size: 14px; }
+.lang-menu a:hover { background: rgba(17, 58, 46, .05); }
+.lang-menu a[aria-current] { color: var(--nav); font-weight: 700; }
+.lang-menu img { width: 26px; height: 18px; border-radius: 0; flex-shrink: 0; }
+.lang-menu span { flex: 1; white-space: nowrap; }
+.lang-menu .tick { width: 16px; height: 16px; color: var(--green); }
+
+/* Mobile menu (below 1024px, as on the landing page). */
+.menu summary { display: grid; place-items: center; padding: 8px; border-radius: 999px; color: #fff; }
+.menu summary:hover { background: rgba(255, 255, 255, .1); }
+.menu svg { width: 24px; height: 24px; }
+.menu .icon-close, .menu[open] .icon-open { display: none; }
+.menu[open] .icon-close { display: block; }
+.menu-panel { position: absolute; left: 0; right: 0; top: calc(100% + 8px); padding: 8px 20px 16px; border-radius: 20px; background-color: var(--nav); box-shadow: 0 8px 20px rgba(21, 35, 27, .1), 0 24px 56px rgba(21, 35, 27, .14); }
+.menu-panel a { display: block; padding: 12px 8px; border-radius: 8px; color: rgba(255, 255, 255, .9); text-decoration: none; font-size: 16px; }
+.menu-panel a:hover { background: rgba(255, 255, 255, .05); }
+.menu-panel a[aria-current='page'] { color: var(--lime); }
+@media (min-width: 1024px) { .menu { display: none; } }
+
+/* Listing hero, with the flowing green lines from the design */
 .hero { text-align: center; padding: 3.5rem 0 2.5rem; position: relative; }
-.hero::before {
-  content: ''; position: absolute; inset: 0 -1rem; z-index: -1; pointer-events: none;
-  background-image: linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px);
-  background-size: 56px 56px; background-position: center;
-  -webkit-mask-image: radial-gradient(ellipse at center, #000 10%, transparent 70%);
-  mask-image: radial-gradient(ellipse at center, #000 10%, transparent 70%);
+.hero-waves {
+  position: absolute; z-index: -1; pointer-events: none; top: -6rem; left: 50%; width: 100vw; height: calc(100% + 6rem);
+  transform: translateX(-50%); fill: none; stroke: var(--green); stroke-opacity: .2; stroke-width: 1;
+  -webkit-mask-image: linear-gradient(to bottom, #000 55%, transparent);
+  mask-image: linear-gradient(to bottom, #000 55%, transparent);
 }
+body { overflow-x: hidden; }
 .hero h1 { max-width: 14em; margin-inline: auto; }
 .hero .lead { color: var(--muted); max-width: 34rem; margin: 0 auto; font-size: 1rem; }
 .langs { display: flex; justify-content: center; gap: .6rem; margin: 1rem 0 0; }
@@ -51,27 +87,31 @@ header.site { padding: 1rem 0; }
 
 /* Featured (newest) post */
 .featured { display: grid; grid-template-columns: 1fr 1fr; gap: 2.5rem; align-items: stretch; color: inherit; text-decoration: none; margin: 1rem 0 3rem; }
+.media { display: block; overflow: hidden; border-radius: var(--radius); view-transition-class: post-media; }
+.media img { display: block; border-radius: 0; }
 .featured-img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
 .featured-body { display: flex; flex-direction: column; padding: .5rem 0; max-width: 30rem; }
 .featured h2 { font-size: clamp(1.5rem, 2.6vw, 2rem); margin: .8rem 0 .6rem; }
 .featured p { color: var(--muted); margin: 0 0 1.5rem; font-size: 1rem; }
-.featured .meta { margin-top: auto; }
 .featured:hover h2, .card:hover h3 { color: var(--green); }
-.badge { background: var(--green-soft); color: var(--ink); font-weight: 600; padding: .15rem .55rem; border-radius: 6px; }
+.badge { background: var(--green-soft); color: var(--ink); font-weight: 600; padding: .15rem .55rem; border-radius: 6px; margin-right: .35rem; }
 @media (max-width: 760px) { .featured { grid-template-columns: 1fr; gap: 1rem; } }
 
 /* Category tabs (links to tag pages) */
 .tabs { display: flex; justify-content: center; gap: .25rem 1.75rem; flex-wrap: wrap; margin: 0 0 2.5rem; }
-.tabs a { color: var(--muted); text-decoration: none; font-size: .95rem; padding: .35rem .5rem; border-bottom: 2px solid transparent; }
+.tabs a { position: relative; color: var(--muted); text-decoration: none; font-size: .95rem; padding: .35rem .5rem; }
+.tabs a::after { content: ''; position: absolute; left: .5rem; right: .5rem; bottom: -2px; height: 2px; border-radius: 2px; background: var(--green); transform: scaleX(0); }
 .tabs a:hover { color: var(--ink); }
-.tabs a[aria-current='page'] { color: var(--ink); font-weight: 600; border-bottom-color: var(--green); }
+.tabs a[aria-current='page'] { color: var(--ink); font-weight: 600; }
+.tabs a[aria-current='page']::after { transform: scaleX(1); }
 
 /* Card grid */
 .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2.5rem 1.5rem; }
 @media (max-width: 960px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 600px) { .grid { grid-template-columns: 1fr; } }
 .card { display: block; color: inherit; text-decoration: none; }
-.card-img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; margin-bottom: .9rem; }
+.card .media { margin-bottom: .9rem; }
+.card-img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; }
 .card-meta { display: flex; align-items: center; gap: .5rem; font-size: .85rem; color: var(--muted); }
 .card-meta .tag { color: var(--green); }
 .card-meta .dot { color: #C4C7C0; }
@@ -83,16 +123,17 @@ header.site { padding: 1rem 0; }
 .back:hover { color: var(--green); }
 .tags { display: flex; flex-wrap: wrap; gap: .4rem; margin: 0; }
 .tags a { background: var(--green-soft); color: var(--ink); font-size: .8rem; font-weight: 600; padding: .15rem .6rem; border-radius: 6px; text-decoration: none; }
-.post-hero { width: 100%; margin: 1rem 0 1.5rem; }
+.post-hero { width: 100%; margin: 1rem 0 1.5rem; view-transition-class: post-media; }
+.progress { display: none; }
 table { width: 100%; border-collapse: collapse; font-size: .95rem; display: block; overflow-x: auto; }
 th, td { text-align: left; padding: .6rem .7rem; border-bottom: 1px solid var(--line); }
 th { background: var(--pill); }
-details { border-bottom: 1px solid var(--line); padding: .6rem 0; }
-summary { cursor: pointer; font-weight: 600; }
+.post details { border-bottom: 1px solid var(--line); padding: .6rem 0; }
+.post summary { cursor: pointer; font-weight: 600; }
 .cta { background: var(--green-soft); border-radius: 16px; padding: 1.75rem; margin: 3rem 0; }
 .cta h2 { margin-top: 0; }
 .cta a { display: inline-block; background: var(--lime); color: var(--ink); padding: .7rem 1.4rem; border-radius: 999px; text-decoration: none; font-weight: 600; }
-.cta a:hover { background: #95B957; }
+.cta a:hover { background: var(--lime-hover); }
 
 /* Footer */
 footer.site { border-top: 1px solid var(--line); margin-top: 5rem; padding: 3rem 0 1.5rem; font-size: .9rem; }
@@ -105,3 +146,110 @@ footer.site { border-top: 1px solid var(--line); margin-top: 5rem; padding: 3rem
 .footer-head { margin: 0 0 .25rem; font-weight: 600; }
 .copyright { color: var(--muted); border-top: 1px solid var(--line); margin: 2.5rem 0 0; padding-top: 1.25rem; }
 @media (max-width: 760px) { .footer-grid { grid-template-columns: 1fr 1fr; } .footer-contact { grid-column: 1 / -1; } }
+
+/* ───────────────────────── Motion ─────────────────────────
+   CSS only (the blog ships no JavaScript). Everything animates transform/opacity,
+   respects prefers-reduced-motion, and degrades to static where unsupported. */
+:root {
+  --ease-enter: cubic-bezier(0.22, 1, 0.36, 1);   /* entrances, transform hovers */
+  --ease-move: cubic-bezier(0.25, 1, 0.5, 1);     /* morphs, slides */
+}
+
+/* 1. Cross-page navigation: header stays put, the page crossfades, and the card image
+      morphs into the article hero (shared view-transition-name post-<slug>). */
+@view-transition { navigation: auto; }
+header.site { view-transition-name: site-header; }
+.tabs { view-transition-name: post-tabs; }
+::view-transition-old(root) { animation: 140ms linear both vt-fade-out; }
+::view-transition-new(root) { animation: 260ms var(--ease-enter) 60ms both vt-fade-in; }
+::view-transition-group(.post-media) { animation-duration: 420ms; animation-timing-function: var(--ease-move); }
+::view-transition-old(.post-media), ::view-transition-new(.post-media) { height: 100%; object-fit: cover; overflow: clip; }
+@keyframes vt-fade-out { to { opacity: 0; } }
+@keyframes vt-fade-in { from { opacity: 0; } }
+
+/* 2. Page entrance: hero and article intro rise in a short stagger (total < 300ms of delay). */
+@keyframes rise { from { opacity: 0; transform: translateY(14px); } }
+.hero > :not(svg), .featured, .post > :is(.back, .tags, h1, .meta) { animation: rise 560ms var(--ease-enter) both; }
+.hero > :not(svg):nth-child(3) { animation-delay: 60ms; }
+.hero > :not(svg):nth-child(4) { animation-delay: 120ms; }
+.featured { animation-delay: 160ms; }
+.post > .tags { animation-delay: 40ms; }
+.post > h1 { animation-delay: 80ms; }
+.post > .meta { animation-delay: 120ms; }
+
+/* 3. Hero lines drift slowly in opposite directions. */
+.hero-waves g { transform-box: fill-box; transform-origin: center; }
+.hero-waves .wave-a { animation: drift 26s ease-in-out infinite alternate; }
+.hero-waves .wave-b { animation: drift 34s ease-in-out infinite alternate-reverse; }
+@keyframes drift { from { transform: translateX(-4%); } to { transform: translateX(4%); } }
+
+/* 4. Cards reveal as they scroll into view (progressive: Chromium/Safari with scroll timelines). */
+@supports (animation-timeline: view()) {
+  .grid .card { animation: reveal linear both; animation-timeline: view(); animation-range: entry 0% cover 22%; }
+  @keyframes reveal { from { opacity: 0; transform: translateY(28px) scale(.98); } }
+}
+
+/* 5. Reading progress bar on articles, driven by page scroll. */
+@supports (animation-timeline: scroll()) {
+  .progress {
+    display: block; position: fixed; inset: 0 0 auto 0; height: 3px; z-index: 20;
+    background: var(--lime); transform-origin: 0 50%;
+    animation: progress linear both; animation-timeline: scroll(root);
+  }
+  @keyframes progress { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+}
+
+/* 6. Hover / press feedback. High-frequency nav hovers enter instantly and fade out;
+      larger surfaces ease. Hover motion only on real pointers. */
+.nav-links a { transition: color 200ms ease; }
+.lang summary { transition: border-color 200ms ease, transform 140ms var(--ease-enter); }
+.lang .caret { transition: transform 200ms var(--ease-enter); }
+.menu summary, .lang-menu a, .menu-panel a { transition: background-color 150ms ease; }
+.lang-menu a:hover, .menu-panel a:hover { transition-duration: 0s; }
+.langs a { transition: background-color 160ms ease, transform 140ms var(--ease-enter); }
+@keyframes menu-in { from { opacity: 0; transform: translateY(-8px); } }
+.lang[open] .lang-menu, .menu[open] .menu-panel { animation: menu-in 250ms var(--ease-enter); }
+.card h3, .featured h2, .back { transition: color 200ms ease; }
+.media img { transition: transform 700ms var(--ease-enter); }
+.tabs a { transition: color 200ms ease; }
+.tabs a::after { transition: transform 260ms var(--ease-enter); }
+.back .arrow { display: inline-block; transition: transform 200ms var(--ease-enter); }
+.cta a, .tags a { transition: background-color 200ms ease, transform 140ms var(--ease-enter); }
+@media (hover: hover) and (pointer: fine) {
+  .card:hover .media img, .featured:hover .media img { transform: scale(1.045); }
+  .tabs a:not([aria-current='page']):hover::after { transform: scaleX(.35); }
+  .back:hover .arrow { transform: translateX(-4px); }
+  .tags a:hover { background: #D5F0BE; }
+}
+.lang summary:active, .langs a:active, .cta a:active, .tags a:active { transform: scale(.96); }
+.card:active .media, .featured:active .media { transform: scale(.99); transition: transform 120ms var(--ease-enter); }
+:is(.card, .featured, .tabs a, .nav-links a, .nav .brand, details summary, .lang-menu a, .menu-panel a, .cta a, .back, .tags a):focus-visible { outline: 2px solid var(--green); outline-offset: 3px; border-radius: 10px; }
+
+/* 8. Header turns to frosted glass after the first 24px of scroll, like the landing page
+      (there via JS; here a scroll-driven animation, so no script). */
+@supports ((animation-timeline: scroll()) and ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)))) {
+  .nav {
+    -webkit-backdrop-filter: blur(18px) saturate(160%); backdrop-filter: blur(18px) saturate(160%);
+    animation: nav-raise linear both; animation-timeline: scroll(root); animation-range: 0 24px;
+  }
+  @keyframes nav-raise {
+    to {
+      background-color: rgba(17, 58, 46, .72);
+      background-image: linear-gradient(180deg, rgba(255, 255, 255, .08) 0%, rgba(255, 255, 255, 0) 60%);
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .1), inset 0 1px 0 rgba(255, 255, 255, .14),
+        0 8px 20px rgba(21, 35, 27, .1), 0 24px 56px rgba(21, 35, 27, .14);
+    }
+  }
+}
+
+/* 7. Reduced motion: no movement. State changes stay instant; the progress bar stays
+      (it only reflects scroll position). */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition-duration: 0s !important; }
+  .grid .card { opacity: 1; transform: none; }
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
+  @supports (animation-timeline: scroll()) {
+    .progress { animation: progress linear both !important; animation-timeline: scroll(root) !important; }
+    .nav { animation: nav-raise linear both !important; animation-timeline: scroll(root) !important; animation-range: 0 24px !important; }
+  }
+}
