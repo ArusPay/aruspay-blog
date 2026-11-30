@@ -16,4 +16,9 @@ export default defineConfig({
   // Astro 7's default markdown processor is Sätteri (remarkPlugins is ignored), so the guard is an mdast plugin.
   markdown: { processor: satteri({ mdastPlugins: staging ? [safeContent, stagingLinks] : [safeContent] }) },
   integrations: [sitemap()],
+  // Lightning CSS (Vite's default CSS minifier here) folds animation-timeline into the
+  // animation shorthand (`animation: reveal linear both view()`). Chrome rejects a timeline
+  // in the shorthand, drops the whole declaration, and every scroll-driven animation dies
+  // in the built site while dev (unminified) looks fine. esbuild keeps the longhand.
+  vite: { build: { cssMinify: 'esbuild' } },
 });
