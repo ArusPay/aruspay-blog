@@ -13,8 +13,9 @@ interface Props {
 }
 const { lang, posts, tags, activeTag = null, featured = true } = Astro.props;
 const t = ui[lang];
-const [first, ...rest] = posts;
-const grid = featured ? rest : posts;
+// The grid lists every post, the featured one included (as in the Figma). view-transition-name must be
+// unique on a page, so the featured block owns the morph and its grid card goes without one.
+const first = featured ? posts[0] : undefined;
 // Decorative flowing lines behind the hero (as in the Figma). Inline SVG, so no extra request and no script.
 // Two groups drift in opposite directions (CSS), so paths overrun the viewBox to hide the edges.
 const waves = Array.from({ length: 14 }, (_, i) => {
@@ -29,9 +30,9 @@ const waves = Array.from({ length: 14 }, (_, i) => {
   </svg>
   <slot />
 </section>
-{featured && first && <FeaturedPost post={first} />}
+{first && <FeaturedPost post={first} />}
 <nav class="tabs" aria-label={t.categories}>
   <a href={listPath(lang)} aria-current={activeTag === null ? 'page' : undefined}>{t.all}</a>
   {tags.map((tag) => <a href={tagPath(lang, tag)} aria-current={activeTag === tag ? 'page' : undefined}>{tagLabel(tag)}</a>)}
 </nav>
-{grid.length > 0 && <div class="grid">{grid.map((post) => <PostCard post={post} />)}</div>}
+{posts.length > 0 && <div class="grid">{posts.map((post) => <PostCard post={post} morph={post !== first} />)}</div>}

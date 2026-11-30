@@ -225,20 +225,13 @@ header.site { view-transition-name: site-header; }
 .card:active .media, .featured:active .media { transform: scale(.99); transition: transform 120ms var(--ease-enter); }
 :is(.card, .featured, .tabs a, .nav-links a, .nav .brand, details summary, .lang-menu a, .menu-panel a, .cta a, .back, .tags a):focus-visible { outline: 2px solid var(--green); outline-offset: 3px; border-radius: 10px; }
 
-/* 8. Header turns to frosted glass after the first 24px of scroll, like the landing page
-      (there via JS; here a scroll-driven animation, so no script). */
-@supports ((animation-timeline: scroll()) and ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)))) {
-  .nav {
-    -webkit-backdrop-filter: blur(18px) saturate(160%); backdrop-filter: blur(18px) saturate(160%);
-    animation: nav-raise linear both; animation-timeline: scroll(root); animation-range: 0 24px;
-  }
+/* 8. Header keeps its solid #113A2E when the page scrolls (the landing page's frosted
+      glass reads grey over the blog's white background); after the first 24px it only
+      gains a lift shadow. Scroll-driven animation, so no script. */
+@supports (animation-timeline: scroll()) {
+  .nav { animation: nav-raise linear both; animation-timeline: scroll(root); animation-range: 0 24px; }
   @keyframes nav-raise {
-    to {
-      background-color: rgba(17, 58, 46, .72);
-      background-image: linear-gradient(180deg, rgba(255, 255, 255, .08) 0%, rgba(255, 255, 255, 0) 60%);
-      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .1), inset 0 1px 0 rgba(255, 255, 255, .14),
-        0 8px 20px rgba(21, 35, 27, .1), 0 24px 56px rgba(21, 35, 27, .14);
-    }
+    to { box-shadow: 0 8px 20px rgba(21, 35, 27, .1), 0 24px 56px rgba(21, 35, 27, .14); }
   }
 }
 
