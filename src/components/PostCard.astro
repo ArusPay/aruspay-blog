@@ -1,15 +1,21 @@
 ---
 import type { CollectionEntry } from 'astro:content';
+import { Image } from 'astro:assets';
 import { postPath } from '../lib/seo';
 import { parsePostId } from '../lib/posts';
-import { ui, dateFmt } from '../i18n/ui';
-interface Props { post: CollectionEntry<'posts'> }
-const { post } = Astro.props;
+import { shortDateFmt, tagLabel } from '../i18n/ui';
+interface Props {
+  post: CollectionEntry<'posts'>;
+  /** Off when the same post is already on the page as the featured block (names must be unique). */
+  morph?: boolean;
+}
+const { post, morph = true } = Astro.props;
 const { slug, lang } = parsePostId(post.id);
+const d = post.data;
 ---
 <a class="card" href={postPath(lang, slug)}>
-  <span class="eyebrow">{post.data.tags[0]}</span>
-  <h2>{post.data.title}</h2>
-  <p>{post.data.description}</p>
-  <span class="meta">{dateFmt(lang, post.data.date)} · {ui[lang].readMore} →</span>
+  <!-- Same view-transition-name as the article hero, so the image morphs into it on navigation. -->
+  <span class="media" style={morph ? `view-transition-name: post-${slug}` : undefined}><Image class="card-img" src={d.heroImage} alt={d.heroAlt} width={640} /></span>
+  <span class="card-meta"><span class="tag">{tagLabel(d.tags[0])}</span><span class="dot" aria-hidden="true">·</span><time datetime={d.date.toISOString()}>{shortDateFmt(lang, d.date)}</time></span>
+  <h3>{d.title}</h3>
 </a>

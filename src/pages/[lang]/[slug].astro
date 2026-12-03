@@ -3,9 +3,9 @@ import { render } from 'astro:content';
 import { getImage, Image } from 'astro:assets';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { getPairs } from '../../lib/content';
-import { LANGS, type Lang } from '../../lib/posts';
-import { postPath, listPath, tagPath, absolute, articleJsonLd, breadcrumbJsonLd, faqJsonLd } from '../../lib/seo';
-import { ui, dateFmt } from '../../i18n/ui';
+import { LANGS, BLOG_ENV, type Lang } from '../../lib/posts';
+import { postPath, listPath, tagPath, absolute, landingOrigin, articleJsonLd, breadcrumbJsonLd, faqJsonLd } from '../../lib/seo';
+import { ui, dateFmt, tagLabel } from '../../i18n/ui';
 
 export async function getStaticPaths() {
   const pairs = await getPairs();
@@ -26,11 +26,13 @@ const jsonLd = [
 ].filter((x): x is object => x !== null);
 ---
 <BaseLayout title={`${d.title} | ${t.blogName}`} description={d.description} lang={lang} canonicalPath={postPath(lang, slug)} slug={slug} ogImage={absolute(og.src)} jsonLd={jsonLd}>
-  <article>
-    <p class="eyebrow tags">{d.tags.map((tag) => <a href={tagPath(lang, tag)}>{tag}</a>)}</p>
+  <div class="progress" aria-hidden="true"></div>
+  <article class="post">
+    <a class="back" href={listPath(lang)}><span class="arrow" aria-hidden="true">←</span> {t.backHome}</a>
+    <p class="tags">{d.tags.map((tag) => <a href={tagPath(lang, tag)}>{tagLabel(tag)}</a>)}</p>
     <h1>{d.title}</h1>
     <p class="meta">{dateFmt(lang, d.date)}{d.updated > d.date && ` · ${t.updated} ${dateFmt(lang, d.updated)}`}</p>
-    <Image src={d.heroImage} alt={d.heroAlt} width={1200} loading="eager" />
+    <Image class="post-hero" src={d.heroImage} alt={d.heroAlt} width={1200} loading="eager" style={`view-transition-name: post-${slug}`} />
     <Content />
     {d.faq.length > 0 && (
       <section><h2>{t.faq}</h2>{d.faq.map((f) => <details><summary>{f.q}</summary><p>{f.a}</p></details>)}</section>
@@ -38,6 +40,6 @@ const jsonLd = [
     {d.sources.length > 0 && (
       <section><h2>{t.sources}</h2><ol>{d.sources.map((s) => <li><a href={s.url} rel="nofollow noopener" target="_blank">{s.title}</a> <span class="meta">({dateFmt(lang, s.accessed)})</span></li>)}</ol></section>
     )}
-    <aside class="cta"><h2 style="margin-top:0">{t.ctaTitle}</h2><a href={`https://aruspay.com.my/?utm_source=blog&utm_medium=cta&utm_campaign=${slug}`}>{t.ctaButton}</a></aside>
+    <aside class="cta"><h2>{t.ctaTitle}</h2><a href={`${landingOrigin(BLOG_ENV)}/?utm_source=blog&utm_medium=cta&utm_campaign=${slug}`}>{t.ctaButton}</a></aside>
   </article>
 </BaseLayout>

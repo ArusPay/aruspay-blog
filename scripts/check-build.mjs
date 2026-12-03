@@ -48,6 +48,11 @@ for (const file of htmlFiles(ROOT)) {
   if (/javascript:/i.test(html)) fail(file, 'javascript: URL present');
   if (/<(iframe|object|embed|form)\b/i.test(html)) fail(file, 'iframe/object/embed/form element present');
 
+  // Staging pages must not send visitors to production (canonical/hreflang <link> tags are exempt on purpose).
+  if (env === 'staging') {
+    for (const m of html.matchAll(/<a\b[^>]*\shref="(https:\/\/aruspay\.com\.my[^"]*)"/gi)) fail(file, `staging link to production ${m[1]}`);
+  }
+
   if (file.endsWith('404.html')) continue;
   if (!/<link rel="canonical" href="https:\/\/aruspay\.com\.my\/blog\//.test(html)) fail(file, 'canonical missing or not on aruspay.com.my/blog');
   for (const h of ['en', 'ms', 'x-default']) {
@@ -80,6 +85,16 @@ for (const slug of readdirSync(postsDir)) {
   if (isDraft && env === 'production' && built) fail(slug, 'draft built in production');
   if (isDraft && env === 'staging' && !built) fail(slug, 'draft missing on staging');
   if (!isDraft && !built) fail(slug, 'published post not built');
+}
+
+// A scroll/view timeline folded into the `animation` shorthand is dropped by Chrome, which kills
+// scroll-driven animations in the built site only (dev CSS is not minified). See astro.config.mjs.
+const assetsDir = join(ROOT, '_astro');
+for (const name of existsSync(assetsDir) ? readdirSync(assetsDir).filter((n) => n.endsWith('.css')) : []) {
+  const css = readFileSync(join(assetsDir, name), 'utf8');
+  for (const m of css.matchAll(/(?<![-\w])animation\s*:([^;}]*)/g)) {
+    if (/\b(view|scroll)\(/.test(m[1])) fail(join(assetsDir, name), `timeline inside animation shorthand: "animation:${m[1].trim()}"`);
+  }
 }
 
 const headers = readFileSync('dist/_headers', 'utf8');
