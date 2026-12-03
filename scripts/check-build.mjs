@@ -87,6 +87,20 @@ for (const slug of readdirSync(postsDir)) {
   if (!isDraft && !built) fail(slug, 'published post not built');
 }
 
+// Sitemap: every URL is a built page, has <lastmod>, and carries exactly the hreflang links of that page.
+for (const name of readdirSync(ROOT).filter((n) => /^sitemap-\d+\.xml$/.test(n))) {
+  const xml = readFileSync(join(ROOT, name), 'utf8');
+  for (const [, block] of xml.matchAll(/<url>([\s\S]*?)<\/url>/g)) {
+    const loc = /<loc>([^<]*)<\/loc>/.exec(block)?.[1] ?? '';
+    const page = fileForUrl(loc);
+    if (!page || !existsSync(page)) { fail(name, `${loc} has no built file`); continue; }
+    if (!/<lastmod>\d{4}-\d{2}-\d{2}/.test(block)) fail(name, `${loc} without <lastmod>`);
+    const inSitemap = [...block.matchAll(/<xhtml:link rel="alternate" hreflang="([^"]*)" href="([^"]*)"\/>/g)].map((m) => `${m[1]} ${m[2]}`).sort();
+    const inPage = [...readFileSync(page, 'utf8').matchAll(/<link rel="alternate" hreflang="([^"]*)" href="([^"]*)"/g)].map((m) => `${m[1]} ${m[2]}`).sort();
+    if (inSitemap.join('|') !== inPage.join('|')) fail(name, `${loc} hreflang links differ from the page (sitemap: ${inSitemap.join(', ') || 'none'})`);
+  }
+}
+
 // A scroll/view timeline folded into the `animation` shorthand is dropped by Chrome, which kills
 // scroll-driven animations in the built site only (dev CSS is not minified). See astro.config.mjs.
 const assetsDir = join(ROOT, '_astro');
