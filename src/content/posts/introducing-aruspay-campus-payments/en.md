@@ -155,6 +155,8 @@ That is the future ArusPay is building:
 
 **One platform. One connected campus payment journey. Clearer payments for everyone.**
 
+Comparing payment providers for your institution? See how ArusPay differs from general payment gateways in [ArusPay vs Stripe: FPX and bank transfer fees for Malaysian schools](https://aruspay.com.my/blog/en/aruspay-vs-stripe-education-malaysia/) and [CHIP pricing and fees vs ArusPay](https://aruspay.com.my/blog/en/aruspay-vs-chip/).
+
 ## Ready to simplify payments across your campus?
 
 Whether you represent a school, university, finance team or campus business, we would like to understand how payments currently work for you, and where the biggest challenges are.
