@@ -1,15 +1,15 @@
 ---
-title: "ArusPay vs CHIP: which fits school and university fees?"
-description: "ArusPay vs CHIP for Malaysian schools and universities: features, published fees and which payment gateway fits fee collection. Data as of Nov 2026."
+title: "CHIP pricing and fees vs ArusPay for school and university fees"
+description: "CHIP pricing and fees, CHIP Collect and CHIP Send explained, and how CHIP compares with ArusPay for Malaysian school fees. Data as of Dec 2026."
 primaryKeyword: "ArusPay vs CHIP"
 date: 2026-11-17
-updated: 2026-11-17
+updated: 2026-12-07
 tags: ["comparison", "payment-gateway", "education", "fpx"]
 type: "comparison"
 heroImage: "./hero.webp"
 heroAlt: "Person holding a bank card and a smartphone at a desk with a laptop and financial charts"
-sources: [{"url": "https://www.chip-in.asia/", "title": "CHIP - Digital Finance Platform for Malaysian Businesses", "accessed": "2026-11-17"}, {"url": "https://www.chip-in.asia/collect/payments", "title": "CHIP Collect - Collect payments online or in-person", "accessed": "2026-11-17"}, {"url": "https://www.chip-in.asia/pricing", "title": "Pricing & Fees - CHIP", "accessed": "2026-11-17"}, {"url": "https://paynet.my/personal-solutions/fpx.html", "title": "FPX - Personal Solutions | PayNet", "accessed": "2026-11-17"}]
-faq: [{"q": "Is CHIP suitable for schools and universities?", "a": "CHIP describes itself as a digital finance platform for Malaysian businesses. As of 17 November 2026 we did not find an education-specific product on its website. Institutions can use its payment links, plugins or API; confirm eligibility and terms with CHIP."}, {"q": "Which payment methods does ArusPay support?", "a": "ArusPay offers FPX online banking checkout for student invoice payments. Ask the ArusPay team about any other payment methods."}, {"q": "Does ArusPay publish its fees?", "a": "No. ArusPay's pricing and settlement times are not published. Ask for them in writing before you compare providers."}, {"q": "Does CHIP charge setup or monthly fees?", "a": "CHIP's pricing page says it does not charge setup, monthly or annual fees. It charges a fee per paid transaction, and transaction fees are subject to 8% SST."}, {"q": "Can students pay large fees with FPX?", "a": "According to PayNet, FPX supports payments from RM1.00 up to RM30,000 per transaction, depending on the payer's bank withdrawal limit."}]
+sources: [{"url": "https://www.chip-in.asia/", "title": "CHIP - Digital Finance Platform for Malaysian Businesses", "accessed": "2026-11-17"}, {"url": "https://www.chip-in.asia/collect/payments", "title": "CHIP Collect - Collect payments online or in-person", "accessed": "2026-12-07"}, {"url": "https://www.chip-in.asia/control/send", "title": "CHIP Send - Send payouts to anyone in Malaysia", "accessed": "2026-12-07"}, {"url": "https://www.chip-in.asia/pricing", "title": "Pricing & Fees - CHIP", "accessed": "2026-12-07"}, {"url": "https://paynet.my/personal-solutions/fpx.html", "title": "FPX - Personal Solutions | PayNet", "accessed": "2026-11-17"}]
+faq: [{"q": "Is CHIP suitable for schools and universities?", "a": "CHIP describes itself as a digital finance platform for Malaysian businesses. As of 17 November 2026 we did not find an education-specific product on its website. Institutions can use its payment links, plugins or API; confirm eligibility and terms with CHIP."}, {"q": "Which payment methods does ArusPay support?", "a": "ArusPay offers FPX online banking checkout for student invoice payments. Ask the ArusPay team about any other payment methods."}, {"q": "Does ArusPay publish its fees?", "a": "No. ArusPay's pricing and settlement times are not published. Ask for them in writing before you compare providers."}, {"q": "Does CHIP charge setup or monthly fees?", "a": "No. CHIP's pricing page says it does not charge setup, monthly or annual fees. It charges a fee per paid transaction, for example RM1.00 per FPX (B2C) payment. Data as of 7 December 2026."}, {"q": "What is CHIP Collect?", "a": "CHIP Collect is CHIP's product for taking payments online or in person, through payment links, plugins, sales-platform integrations, an API and the CHIP mini app."}, {"q": "How much does CHIP Send cost?", "a": "CHIP's pricing page lists RM1.00 per successful transfer and a one-time RM1.00 fee to verify each recipient bank account. Data as of 7 December 2026."}, {"q": "Can students pay large fees with FPX?", "a": "According to PayNet, FPX supports payments from RM1.00 up to RM30,000 per transaction, depending on the payer's bank withdrawal limit."}]
 draft: false
 ---
 
@@ -24,6 +24,11 @@ CHIP describes itself as a platform "built for Malaysian businesses to collect p
 - **Collect**: online and in-person payments, payment links that work without a website, plugins and an API ([CHIP Collect](https://www.chip-in.asia/collect/payments)).
 - **Control**: payouts to vendors and partners (CHIP Send) and team expense management (CHIP Expense).
 - **Capital**: a Shariah-based sales advance (CHIP Advance).
+
+For fee collection, the two products people ask about most are CHIP Collect and CHIP Send:
+
+- **CHIP Collect** is how payers pay you. It covers payment links, plugins and sales-platform integrations, a Collect API, and in-person payments through the CHIP mini app ([CHIP Collect](https://www.chip-in.asia/collect/payments)).
+- **CHIP Send** works the other way: it sends payouts from your account to businesses and individuals in Malaysia in real time, by dashboard or API, for things like supplier payments and commissions ([CHIP Send](https://www.chip-in.asia/control/send)). It is not a way to collect fees.
 
 Payers can use FPX, DuitNow QR, cards, PayLater, e-wallets and stablecoins ([CHIP](https://www.chip-in.asia/)). CHIP lists ready-made plugins for tools such as WooCommerce, Gravity Forms and Fluent Forms, plus SDKs and a REST API ([CHIP Collect](https://www.chip-in.asia/collect/payments)). Its pricing page says it charges no setup, monthly or annual fees ([CHIP pricing](https://www.chip-in.asia/pricing)).
 
@@ -50,11 +55,11 @@ In short: ArusEdu bills, ArusCampus lets the student pay, ArusPay moves the mone
 | Pricing | Published per transaction; no setup, monthly or annual fees | Not published |
 | Settlement | Next day for FPX and online DuitNow QR; every 2 business days for cards and e-wallets | Not published |
 
-Data as of 17 November 2026. Check the provider's site for current terms. Sources: [CHIP](https://www.chip-in.asia/), [CHIP Collect](https://www.chip-in.asia/collect/payments), [CHIP pricing](https://www.chip-in.asia/pricing).
+Fees and settlement checked on 7 December 2026. Check the provider's site for current terms. Sources: [CHIP](https://www.chip-in.asia/), [CHIP Collect](https://www.chip-in.asia/collect/payments), [CHIP pricing](https://www.chip-in.asia/pricing).
 
-## CHIP's published fees
+## CHIP pricing and fees
 
-For online payments, CHIP's pricing page lists ([CHIP pricing](https://www.chip-in.asia/pricing)):
+For online payments through CHIP Collect, CHIP's pricing page lists ([CHIP pricing](https://www.chip-in.asia/pricing)):
 
 - **FPX:** RM1.00 per paid transaction (B2C), RM2.00 (B2B1).
 - **Local cards:** 2.0% for credit cards, 1.0% for debit cards.
@@ -62,7 +67,9 @@ For online payments, CHIP's pricing page lists ([CHIP pricing](https://www.chip-
 - **DuitNow QR (online):** 1.0%.
 - **E-wallets:** 1.4%.
 
-CHIP states that transaction fees are subject to 8% SST and that fees are subject to final approval. FPX refunds carry a fee of RM1.00 (B2C) or RM2.00 (B2B). Because the FPX fee is a fixed amount per paid transaction, it stays the same whether a student pays RM100 or RM5,000.
+CHIP Send costs RM1.00 per successful transfer, plus a one-time RM1.00 fee to verify each recipient bank account. The same page also lists buy-now-pay-later, stablecoin and in-person terminal rates.
+
+FPX refunds carry a fee of RM1.00 (B2C) or RM2.00 (B2B); CHIP says other payment methods have no extra refund charge. The page notes that fees are subject to final approval and shows an 8% SST note next to one of its pay-later rates, so ask CHIP whether SST is added to the fee you will pay. Because the FPX fee is a fixed amount per paid transaction, it stays the same whether a student pays RM100 or RM5,000.
 
 ArusPay does not publish its pricing or settlement times. Ask for both in writing so you can compare like for like.
 
@@ -94,5 +101,7 @@ ArusPay does not publish its pricing or settlement times. Ask for both in writin
 ## The bottom line
 
 CHIP and ArusPay solve different problems. CHIP is a broad finance platform for businesses that want many payment methods, plugins and extra tools such as payouts. ArusPay focuses on the education fee cycle, from invoice to payment to receipt. Start from how your institution bills and how your students pay, then compare written terms from both.
+
+Comparing more providers? Read [ArusPay vs Stripe: FPX and bank transfer fees for Malaysian schools](https://aruspay.com.my/blog/en/aruspay-vs-stripe-education-malaysia/), or see what ArusPay covers in [Introducing ArusPay](https://aruspay.com.my/blog/en/introducing-aruspay-campus-payments/).
 
 To see how ArusPay could work for your institution, [talk to the ArusPay team](https://aruspay.com.my/). For more guides, visit the [ArusPay blog](https://aruspay.com.my/blog/).

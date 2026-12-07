@@ -155,6 +155,8 @@ Itulah masa depan yang sedang dibina oleh ArusPay:
 
 **Satu platform. Satu perjalanan bayaran kampus yang bersambung. Bayaran yang lebih jelas untuk semua.**
 
+Sedang membandingkan penyedia bayaran untuk institusi anda? Lihat perbezaan ArusPay dengan payment gateway umum dalam [ArusPay vs Stripe: fi FPX dan pemindahan bank untuk yuran sekolah](https://aruspay.com.my/blog/ms/aruspay-vs-stripe-education-malaysia/) dan [ArusPay vs CHIP: harga, fi dan payment gateway yuran sekolah](https://aruspay.com.my/blog/ms/aruspay-vs-chip/).
+
 ## Sedia memudahkan bayaran di kampus anda?
 
 Sama ada anda mewakili sekolah, universiti, pasukan kewangan atau perniagaan kampus, kami ingin memahami bagaimana bayaran berfungsi untuk anda sekarang, dan di mana cabaran terbesarnya.
