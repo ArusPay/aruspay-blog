@@ -1,15 +1,15 @@
 ---
-title: "ArusPay vs Stripe: payment gateway yuran sekolah dan universiti"
-description: "Payment gateway yuran sekolah: perbandingan ArusPay dan Stripe untuk institusi Malaysia, termasuk caj FPX, settlement, bil yuran dan senarai semak bursar."
+title: "ArusPay vs Stripe: fi FPX dan pemindahan bank untuk yuran sekolah"
+description: "Payment gateway yuran sekolah: ArusPay dan Stripe untuk institusi Malaysia, termasuk fi FPX dan pemindahan bank Stripe, settlement dan bil yuran."
 primaryKeyword: "payment gateway yuran sekolah"
 date: 2026-11-17
-updated: 2026-11-17
+updated: 2026-12-07
 tags: ["comparison", "payment-gateway", "education", "fpx"]
 type: "comparison"
 heroImage: "./hero.webp"
 heroAlt: "Telefon pintar memaparkan carta menaik di atas meja putih bersebelahan komputer riba dan folio kulit"
-sources: [{"url": "https://stripe.com/en-my/pricing", "title": "Stripe Malaysia: Pricing & Fees", "accessed": "2026-11-17"}, {"url": "https://stripe.com/en-my/invoicing/pricing", "title": "Stripe Invoicing: Pricing", "accessed": "2026-11-17"}, {"url": "https://docs.stripe.com/payments/fpx", "title": "FPX payments | Stripe Documentation", "accessed": "2026-11-17"}, {"url": "https://docs.stripe.com/payments/bank-redirects", "title": "Bank redirects | Stripe Documentation", "accessed": "2026-11-17"}]
-faq: [{"q": "Adakah Stripe menyokong FPX di Malaysia?", "a": "Ya. Stripe menyenaraikan FPX untuk perniagaan yang berpangkalan di Malaysia pada harga standard 3% + RM1.00 bagi setiap transaksi berjaya, dan memerlukan Nombor Pendaftaran Perniagaan (BRN). Data setakat 17 November 2026."}, {"q": "Berapa lama Stripe mengambil masa untuk settlement bayaran FPX?", "a": "Dokumentasi FPX Stripe menyatakan settlement FPX mengambil masa sehingga 5 hari bekerja (T+5)."}, {"q": "Bolehkah pelajar membayar yuran melalui FPX berulang di Stripe?", "a": "Tidak. Dokumentasi FPX Stripe menyatakan bayaran berulang tidak disokong. Setiap bayaran FPX disahkan oleh pembayar dengan bank mereka."}, {"q": "Apa yang ArusPay tawarkan kepada sekolah dan universiti?", "a": "ArusEdu untuk bil yuran, invois dan rekod pelajar; ArusCampus untuk pelajar melihat invois, membayar melalui FPX dan memuat turun resit; dan ArusPay untuk memproses bayaran dan menyalurkan wang kepada institusi."}, {"q": "Berapa kos menggunakan ArusPay?", "a": "Harga ArusPay tidak diterbitkan dalam artikel ini. Hubungi pasukan ArusPay untuk terma terkini."}]
+sources: [{"url": "https://stripe.com/en-my/pricing", "title": "Stripe Malaysia: Pricing & Fees", "accessed": "2026-12-07"}, {"url": "https://stripe.com/en-my/pricing/local-payment-methods", "title": "Stripe Malaysia: Local payment methods pricing", "accessed": "2026-12-07"}, {"url": "https://stripe.com/en-my/invoicing/pricing", "title": "Stripe Invoicing: Pricing", "accessed": "2026-12-07"}, {"url": "https://docs.stripe.com/payments/fpx", "title": "FPX payments | Stripe Documentation", "accessed": "2026-12-07"}, {"url": "https://docs.stripe.com/payments/bank-redirects", "title": "Bank redirects | Stripe Documentation", "accessed": "2026-11-17"}]
+faq: [{"q": "Adakah Stripe menyokong FPX di Malaysia?", "a": "Ya. Stripe menyenaraikan FPX untuk perniagaan yang berpangkalan di Malaysia pada harga standard 3% + RM1.00 bagi setiap transaksi berjaya, dan memerlukan Nombor Pendaftaran Perniagaan (BRN). Data setakat 7 Disember 2026."}, {"q": "Berapa fi pemindahan bank Stripe di Malaysia?", "a": "Stripe Malaysia menyenaraikan FPX sebagai kaedah bayaran berasaskan bank, pada harga standard 3% + RM1.00 bagi setiap transaksi bank yang berjaya. Setakat 7 Disember 2026, halaman harganya tidak menyenaraikan kaedah pemindahan bank Malaysia yang berasingan dengan fi sendiri."}, {"q": "Berapa lama Stripe mengambil masa untuk settlement bayaran FPX?", "a": "Dokumentasi FPX Stripe menyatakan settlement FPX mengambil masa sehingga 5 hari bekerja (T+5)."}, {"q": "Bolehkah pelajar membayar yuran melalui FPX berulang di Stripe?", "a": "Tidak. Dokumentasi FPX Stripe menyatakan bayaran berulang tidak disokong. Setiap bayaran FPX disahkan oleh pembayar dengan bank mereka."}, {"q": "Apa yang ArusPay tawarkan kepada sekolah dan universiti?", "a": "ArusEdu untuk bil yuran, invois dan rekod pelajar; ArusCampus untuk pelajar melihat invois, membayar melalui FPX dan memuat turun resit; dan ArusPay untuk memproses bayaran dan menyalurkan wang kepada institusi."}, {"q": "Berapa kos menggunakan ArusPay?", "a": "Harga ArusPay tidak diterbitkan dalam artikel ini. Hubungi pasukan ArusPay untuk terma terkini."}]
 draft: false
 ---
 
@@ -46,6 +46,12 @@ Perkara daripada [dokumentasi FPX Stripe](https://docs.stripe.com/payments/fpx) 
 - Bayaran berulang (recurring) tidak disokong untuk FPX, dan Stripe Invoicing menyokong FPX hanya melalui kaedah kutipan "send invoice".
 - FPX tiada proses chargeback, kerana pembayar mengesahkan setiap bayaran dengan bank mereka.
 
+### Fi pemindahan bank Stripe di Malaysia
+
+Di halaman harga Stripe Malaysia, bayaran bank diletakkan di bawah satu tajuk untuk debit bank, pemindahan bank dan kaedah tempatan lain, dan satu-satunya kaedah Malaysia yang disenaraikan di situ ialah FPX, pada harga standard 3% + RM1.00 bagi setiap transaksi bank yang berjaya ([harga Stripe](https://stripe.com/en-my/pricing)). [Harga kaedah bayaran tempatan](https://stripe.com/en-my/pricing/local-payment-methods) Stripe untuk Malaysia menyenaraikan kad, Alipay dan GrabPay. Setakat 7 Disember 2026, kedua-dua halaman tidak menyenaraikan kaedah pemindahan bank Malaysia yang berasingan dengan fi sendiri.
+
+Pada harga standard, yuran RM1,000 yang dibayar melalui FPX dikenakan RM31.00 untuk dikutip (3% daripada RM1,000 tambah RM1.00), dan yuran RM5,000 dikenakan RM151.00, kerana 3% itu meningkat mengikut jumlah. Bayaran balik FPX boleh dibuat dalam tempoh 180 hari; Stripe menyatakan ia dihantar sebagai kredit bank berasingan dan biasanya mengambil masa sehingga 14 hari ([dokumentasi FPX Stripe](https://docs.stripe.com/payments/fpx)).
+
 ## Apa yang ArusPay tawarkan kepada institusi di Malaysia
 
 ArusPay ialah syarikat pembayaran Malaysia yang memberi tumpuan kepada pendidikan. Produknya direka untuk berfungsi bersama:
@@ -73,7 +79,7 @@ Harga, tempoh settlement dan kaedah bayaran ArusPay selain FPX tidak diterbitkan
 | Bil yuran | Stripe Invoicing: 0.4% atau 0.5% bagi setiap invois dibayar, di atas harga pembayaran | ArusEdu: yuran pelajar, invois dan rekod pelajar |
 | Halaman bayaran pelajar | Halaman invois dihoskan dan portal pelanggan | ArusCampus: lihat invois, bayar melalui FPX, muat turun resit |
 
-Data setakat 17 November 2026. Semak laman web penyedia untuk terma terkini. Angka Stripe ialah harga standard yang diterbitkan di [harga Stripe](https://stripe.com/en-my/pricing), [harga Stripe Invoicing](https://stripe.com/en-my/invoicing/pricing) dan [dokumentasi FPX Stripe](https://docs.stripe.com/payments/fpx); Stripe juga menawarkan harga khas.
+Fi dan settlement disemak pada 7 Disember 2026. Semak laman web penyedia untuk terma terkini. Angka Stripe ialah harga standard yang diterbitkan di [harga Stripe](https://stripe.com/en-my/pricing), [harga Stripe Invoicing](https://stripe.com/en-my/invoicing/pricing) dan [dokumentasi FPX Stripe](https://docs.stripe.com/payments/fpx); Stripe juga menawarkan harga khas.
 
 ## Bila Stripe sesuai
 
@@ -109,5 +115,7 @@ Bandingkan jawapan dengan jadual yuran dan waktu puncak bayaran institusi anda s
 ## Kesimpulan
 
 Kedua-dua penyedia boleh mengutip bayaran FPX daripada pelajar di Malaysia. Stripe menawarkan set alat global yang berorientasikan developer, dengan harga standard yang diterbitkan. ArusPay menawarkan aliran khusus pendidikan dari invois yuran ke bayaran hingga resit. Pilih berdasarkan kitaran yuran, profil pelajar dan pasukan yang akan menguruskannya.
+
+Mahu bandingkan penyedia lain? Baca [ArusPay vs CHIP: harga, fi dan payment gateway yuran sekolah](https://aruspay.com.my/blog/ms/aruspay-vs-chip/), atau lihat apa yang ArusPay tawarkan dalam [Memperkenalkan ArusPay](https://aruspay.com.my/blog/ms/introducing-aruspay-campus-payments/).
 
 Untuk melihat bagaimana aliran ArusPay sesuai dengan kitaran yuran anda, layari [aruspay.com.my](https://aruspay.com.my/) atau baca lagi di [blog ArusPay](https://aruspay.com.my/blog/).

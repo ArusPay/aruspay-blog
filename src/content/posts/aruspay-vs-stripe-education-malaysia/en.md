@@ -1,15 +1,15 @@
 ---
-title: "ArusPay vs Stripe for Malaysian schools and universities"
-description: "ArusPay vs Stripe for Malaysian education: FPX fees, settlement, fee billing and student portals compared with sourced data, plus a bursar checklist."
+title: "ArusPay vs Stripe: FPX and bank transfer fees for Malaysian schools"
+description: "ArusPay vs Stripe for Malaysian education: Stripe FPX and bank transfer fees, settlement, fee billing and student portals, plus a bursar checklist."
 primaryKeyword: "ArusPay vs Stripe"
 date: 2026-11-17
-updated: 2026-11-17
+updated: 2026-12-07
 tags: ["comparison", "payment-gateway", "education", "fpx"]
 type: "comparison"
 heroImage: "./hero.webp"
 heroAlt: "Smartphone showing a rising chart on a white desk beside a laptop and leather folio"
-sources: [{"url": "https://stripe.com/en-my/pricing", "title": "Stripe Malaysia: Pricing & Fees", "accessed": "2026-11-17"}, {"url": "https://stripe.com/en-my/invoicing/pricing", "title": "Stripe Invoicing: Pricing", "accessed": "2026-11-17"}, {"url": "https://docs.stripe.com/payments/fpx", "title": "FPX payments | Stripe Documentation", "accessed": "2026-11-17"}, {"url": "https://docs.stripe.com/payments/bank-redirects", "title": "Bank redirects | Stripe Documentation", "accessed": "2026-11-17"}]
-faq: [{"q": "Does Stripe support FPX in Malaysia?", "a": "Yes. Stripe lists FPX for businesses located in Malaysia at standard pricing of 3% + RM1.00 per successful transaction, and requires a Business Registration Number (BRN). Data as of 17 November 2026."}, {"q": "How long does Stripe take to settle FPX payments?", "a": "Stripe's FPX documentation states that FPX settlement takes up to 5 business days (T+5)."}, {"q": "Can students pay fees by recurring FPX on Stripe?", "a": "No. Stripe's FPX documentation lists recurring payments as not supported. Each FPX payment is authorised by the payer with their bank."}, {"q": "What does ArusPay include for schools and universities?", "a": "ArusEdu for fee billing, invoices and student records; ArusCampus for students to view invoices, pay by FPX and download receipts; and ArusPay to process the payment and move the money to the institution."}, {"q": "How much does ArusPay cost?", "a": "ArusPay's pricing is not published in this article. Contact the ArusPay team for current terms."}]
+sources: [{"url": "https://stripe.com/en-my/pricing", "title": "Stripe Malaysia: Pricing & Fees", "accessed": "2026-12-07"}, {"url": "https://stripe.com/en-my/pricing/local-payment-methods", "title": "Stripe Malaysia: Local payment methods pricing", "accessed": "2026-12-07"}, {"url": "https://stripe.com/en-my/invoicing/pricing", "title": "Stripe Invoicing: Pricing", "accessed": "2026-12-07"}, {"url": "https://docs.stripe.com/payments/fpx", "title": "FPX payments | Stripe Documentation", "accessed": "2026-12-07"}, {"url": "https://docs.stripe.com/payments/bank-redirects", "title": "Bank redirects | Stripe Documentation", "accessed": "2026-11-17"}]
+faq: [{"q": "Does Stripe support FPX in Malaysia?", "a": "Yes. Stripe lists FPX for businesses located in Malaysia at standard pricing of 3% + RM1.00 per successful transaction, and requires a Business Registration Number (BRN). Data as of 7 December 2026."}, {"q": "What is Stripe's bank transfer fee in Malaysia?", "a": "Stripe Malaysia lists FPX as its bank-based payment method, at standard pricing of 3% + RM1.00 per successful bank transaction. As of 7 December 2026 its pricing pages list no separate Malaysian bank transfer method with its own fee."}, {"q": "How long does Stripe take to settle FPX payments?", "a": "Stripe's FPX documentation states that FPX settlement takes up to 5 business days (T+5)."}, {"q": "Can students pay fees by recurring FPX on Stripe?", "a": "No. Stripe's FPX documentation lists recurring payments as not supported. Each FPX payment is authorised by the payer with their bank."}, {"q": "What does ArusPay include for schools and universities?", "a": "ArusEdu for fee billing, invoices and student records; ArusCampus for students to view invoices, pay by FPX and download receipts; and ArusPay to process the payment and move the money to the institution."}, {"q": "How much does ArusPay cost?", "a": "ArusPay's pricing is not published in this article. Contact the ArusPay team for current terms."}]
 draft: false
 ---
 
@@ -46,6 +46,12 @@ Points from Stripe's [FPX documentation](https://docs.stripe.com/payments/fpx) t
 - Recurring payments are not supported with FPX, and Stripe Invoicing supports FPX only with the "send invoice" collection method.
 - FPX has no chargeback process, because customers authenticate each payment with their bank.
 
+### Stripe bank transfer fees in Malaysia
+
+On Stripe's Malaysian pricing page, bank payments sit under one heading for bank debits, bank transfers and other local methods, and the only Malaysian method listed there is FPX, at the standard 3% + RM1.00 per successful bank transaction ([Stripe pricing](https://stripe.com/en-my/pricing)). Stripe's [local payment methods pricing](https://stripe.com/en-my/pricing/local-payment-methods) for Malaysia lists cards, Alipay and GrabPay. As of 7 December 2026 neither page lists a separate Malaysian bank transfer method with its own fee.
+
+At standard pricing, a RM1,000 fee paid by FPX costs RM31.00 to collect (3% of RM1,000 plus RM1.00), and a RM5,000 fee costs RM151.00, because the 3% grows with the amount. FPX refunds are possible within 180 days; Stripe says they are sent as a separate bank credit and usually take up to 14 days ([Stripe FPX documentation](https://docs.stripe.com/payments/fpx)).
+
 ## What ArusPay offers Malaysian institutions
 
 ArusPay is a Malaysian payments company focused on education. Its products are designed to work together:
@@ -73,7 +79,7 @@ ArusPay's pricing, settlement timing and payment methods beyond FPX are not publ
 | Fee billing | Stripe Invoicing: 0.4% or 0.5% per paid invoice, on top of payments pricing | ArusEdu: student fees, invoicing and student records |
 | Student payment page | Hosted invoice page and customer portal | ArusCampus: view invoices, pay by FPX, download receipts |
 
-Data as of 17 November 2026. Check the provider's site for current terms. Stripe figures are standard published pricing from [Stripe pricing](https://stripe.com/en-my/pricing), [Stripe Invoicing pricing](https://stripe.com/en-my/invoicing/pricing) and [Stripe FPX documentation](https://docs.stripe.com/payments/fpx); Stripe also offers custom pricing.
+Fees and settlement checked on 7 December 2026. Check the provider's site for current terms. Stripe figures are standard published pricing from [Stripe pricing](https://stripe.com/en-my/pricing), [Stripe Invoicing pricing](https://stripe.com/en-my/invoicing/pricing) and [Stripe FPX documentation](https://docs.stripe.com/payments/fpx); Stripe also offers custom pricing.
 
 ## When Stripe fits
 
@@ -109,5 +115,7 @@ Compare the answers against your own fee schedule and payment peaks, not against
 ## The bottom line
 
 Both providers can collect FPX payments from Malaysian students. Stripe gives you a global, developer-oriented toolkit with published standard pricing. ArusPay gives you an education-specific flow from fee invoice to payment to receipt. Choose based on your fee cycle, your students and the team you have to run it.
+
+Comparing more providers? Read [CHIP pricing and fees vs ArusPay](https://aruspay.com.my/blog/en/aruspay-vs-chip/), or see what ArusPay covers in [Introducing ArusPay](https://aruspay.com.my/blog/en/introducing-aruspay-campus-payments/).
 
 To see how the ArusPay flow fits your fee cycle, visit [aruspay.com.my](https://aruspay.com.my/) or read more on the [ArusPay blog](https://aruspay.com.my/blog/).
