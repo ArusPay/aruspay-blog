@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { parsePostId, isVisible, pairPosts } from '../src/lib/posts';
+import { parsePostId, isVisible, pairPosts, pickFeatured } from '../src/lib/posts';
 
 describe('parsePostId', () => {
   it('splits slug and language', () => {
@@ -21,6 +21,17 @@ describe('isVisible', () => {
     expect(isVisible(true, 'production')).toBe(false);
     expect(isVisible(true, 'staging')).toBe(true);
     expect(isVisible(false, 'production')).toBe(true);
+  });
+});
+
+describe('pickFeatured', () => {
+  const posts = [{ id: 'newer-post/en' }, { id: 'main-post/en' }];
+  it('picks the pinned post even when a newer one exists', () => {
+    expect(pickFeatured(posts, 'main-post')).toBe(posts[1]);
+  });
+  it('falls back to the newest post', () => {
+    expect(pickFeatured(posts, 'missing-post')).toBe(posts[0]);
+    expect(pickFeatured([], 'main-post')).toBeUndefined();
   });
 });
 
