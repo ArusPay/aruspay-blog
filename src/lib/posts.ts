@@ -17,6 +17,14 @@ export function isVisible(draft: boolean, env: string): boolean {
   return !draft || env !== 'production';
 }
 
+/** The post kept in the large block at the top of the blog. Newer posts appear in the grid below it. */
+export const PINNED_SLUG = 'introducing-aruspay-campus-payments';
+
+/** The pinned post, or the first (newest) one when it isn't in the list. */
+export function pickFeatured<T extends { id: string }>(posts: T[], slug = PINNED_SLUG): T | undefined {
+  return posts.find((p) => parsePostId(p.id).slug === slug) ?? posts[0];
+}
+
 type Pairable = { id: string; data: { tags: string[]; draft: boolean } };
 
 export function pairPosts<T extends Pairable>(entries: T[]): Map<string, Record<Lang, T>> {
