@@ -19,9 +19,6 @@ const HOME = landingOrigin(BLOG_ENV);
 // Same menu as the landing page NavBar (aruspay-landingpage src/components/NavBar.vue).
 const navLinks = [
   { label: t.navAbout, href: `${HOME}/#about` },
-  { label: t.navCompany, href: `${HOME}/#company` },
-  { label: t.navSecurity, href: `${HOME}/#security` },
-  { label: t.navPricing, href: `${HOME}/#pricing` },
   { label: t.navBlog, href: `${BASE}/${htmlLang}/`, current: active === 'blog', blog: true },
 ];
 const og = ogImage ?? absolute(`${BASE}/logo.png`);

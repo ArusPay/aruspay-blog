@@ -7,7 +7,7 @@ const enPosts = (await getVisiblePosts()).filter((p) => p.id.endsWith('/en'));
 const posts = enPosts.slice(0, 7);
 ---
 <BaseLayout title="ArusPay Blog — payments for Malaysian businesses" description="Guides, comparisons and news on online payments, DuitNow and collections for Malaysian businesses, in English and Bahasa Melayu." lang="x-default" canonicalPath={`${BASE}/`} active="blog">
-  <PostIndex lang="en" posts={posts} tags={tagsByCount(enPosts)}>
+  <PostIndex lang="en" posts={posts} allPosts={enPosts} tags={tagsByCount(enPosts)}>
     <p class="eyebrow">ArusPay Blog</p>
     <h1>Payments, explained for <span class="accent">Malaysian businesses</span></h1>
     <p class="langs"><a href={`${BASE}/en/`}>English</a><a href={`${BASE}/ms/`}>Bahasa Melayu</a></p>
